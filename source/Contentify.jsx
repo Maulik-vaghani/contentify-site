@@ -532,7 +532,6 @@ function Navbar() {
    2. Hero
    ============================================================ */
 function Hero({ onPlay }) {
-  const { stats, showreelPoster } = SITE_DATA.hero;
   return (
     <section className="relative overflow-hidden pt-32 pb-20 md:pt-40 md:pb-28">
       <div className="pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(255,85,0,0.12),transparent)]" />
@@ -572,52 +571,6 @@ function Hero({ onPlay }) {
           </Reveal>
         </div>
 
-        {/* Hero showreel container */}
-        <Reveal delay={320} className="relative mx-auto mt-16 max-w-5xl">
-          <div className="rounded-[28px] border border-[#EAEAEA] bg-white p-2 shadow-[0_40px_80px_-40px_rgba(15,15,16,0.25)]">
-            <button onClick={onPlay} className="group relative block aspect-video w-full overflow-hidden rounded-[22px] bg-[#0F0F10]" aria-label="Play showreel" data-slot="[HERO_SHOWREEL_VIDEO_PLACEHOLDER]">
-              {showreelPoster
-                ? <img src={showreelPoster} alt="" className="h-full w-full object-cover opacity-80 transition-transform duration-700 group-hover:scale-105" />
-                : <div className="absolute inset-0 cf-reel-bg" />}
-              <div className="absolute inset-0 flex items-center justify-center">
-                <span className="relative flex h-20 w-20 items-center justify-center rounded-full bg-white text-[#FF5500] transition-transform duration-300 group-hover:scale-110">
-                  <span className="absolute inset-0 rounded-full bg-white/60 cf-ping" />
-                  <Play size={28} fill="currentColor" className="relative ml-1" />
-                </span>
-              </div>
-              <div className="absolute left-5 top-5 flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-[12px] font-medium text-white backdrop-blur-md">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#FF5500] cf-blink" /> Showreel 2026
-              </div>
-              <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between text-left">
-                <p className="text-[13px] text-white/70">Personal branding · AI ads · Testimonials</p>
-              </div>
-            </button>
-          </div>
-          {/* Floating stat pills */}
-          <div className="cf-float absolute -left-2 sm:-left-8 top-10 hidden sm:flex items-center gap-3 rounded-2xl border border-[#EAEAEA] bg-white/90 px-4 py-3 shadow-xl backdrop-blur-md">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FFF4EE] text-[#FF5500]"><TrendingUp size={18} /></div>
-            <div className="text-left">
-              <p className="text-[18px] font-extrabold leading-none text-[#0F0F10]">{stats[0].value}</p>
-              <p className="mt-1 text-[12px] text-[#52525B]">{stats[0].label}</p>
-            </div>
-          </div>
-          <div className="cf-float-2 absolute -right-2 sm:-right-8 bottom-12 hidden sm:flex items-center gap-3 rounded-2xl border border-[#EAEAEA] bg-white/90 px-4 py-3 shadow-xl backdrop-blur-md">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FFF4EE] text-[#FF5500]"><Stethoscope size={18} /></div>
-            <div className="text-left">
-              <p className="text-[15px] font-bold leading-none text-[#0F0F10]">{stats[1].value}</p>
-              <p className="mt-1 text-[12px] text-[#52525B]">{stats[1].label}</p>
-            </div>
-          </div>
-          {/* Mobile stat row */}
-          <div className="mt-4 grid grid-cols-2 gap-3 sm:hidden">
-            {stats.map((s) => (
-              <div key={s.label} className="rounded-2xl border border-[#EAEAEA] bg-white px-4 py-3">
-                <p className="text-[16px] font-extrabold text-[#0F0F10]">{s.value}</p>
-                <p className="text-[12px] text-[#52525B]">{s.label}</p>
-              </div>
-            ))}
-          </div>
-        </Reveal>
       </div>
     </section>
   );
@@ -768,6 +721,66 @@ function BeforeAfter() {
             </div>
           </div>
         </div>
+      </div>
+    </section>
+  );
+}
+
+/* ============================================================
+   Showreel (sits under the doctor results)
+   ============================================================ */
+function Showreel({ onPlay }) {
+  const { stats, showreelPoster } = SITE_DATA.hero;
+  return (
+    <section id="showreel" className="bg-white py-20 md:py-28">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        <SectionHead center kicker="Showreel" title="See the work in motion." sub="A quick look at the ads and edits behind these results." />
+        {/* Hero showreel container */}
+        <Reveal delay={100} className="relative mx-auto max-w-5xl">
+          <div className="rounded-[28px] border border-[#EAEAEA] bg-white p-2 shadow-[0_40px_80px_-40px_rgba(15,15,16,0.25)]">
+            <button onClick={onPlay} className="group relative block aspect-video w-full overflow-hidden rounded-[22px] bg-[#0F0F10]" aria-label="Play showreel" data-slot="[HERO_SHOWREEL_VIDEO_PLACEHOLDER]">
+              {showreelPoster
+                ? <img src={showreelPoster} alt="" className="h-full w-full object-cover opacity-80 transition-transform duration-700 group-hover:scale-105" />
+                : <div className="absolute inset-0 cf-reel-bg" />}
+              <div className="absolute inset-0 flex items-center justify-center">
+                <span className="relative flex h-20 w-20 items-center justify-center rounded-full bg-white text-[#FF5500] transition-transform duration-300 group-hover:scale-110">
+                  <span className="absolute inset-0 rounded-full bg-white/60 cf-ping" />
+                  <Play size={28} fill="currentColor" className="relative ml-1" />
+                </span>
+              </div>
+              <div className="absolute left-5 top-5 flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-[12px] font-medium text-white backdrop-blur-md">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#FF5500] cf-blink" /> Showreel 2026
+              </div>
+              <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between text-left">
+                <p className="text-[13px] text-white/70">Personal branding · AI ads · Testimonials</p>
+              </div>
+            </button>
+          </div>
+          {/* Floating stat pills */}
+          <div className="cf-float absolute -left-2 sm:-left-8 top-10 hidden sm:flex items-center gap-3 rounded-2xl border border-[#EAEAEA] bg-white/90 px-4 py-3 shadow-xl backdrop-blur-md">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FFF4EE] text-[#FF5500]"><TrendingUp size={18} /></div>
+            <div className="text-left">
+              <p className="text-[18px] font-extrabold leading-none text-[#0F0F10]">{stats[0].value}</p>
+              <p className="mt-1 text-[12px] text-[#52525B]">{stats[0].label}</p>
+            </div>
+          </div>
+          <div className="cf-float-2 absolute -right-2 sm:-right-8 bottom-12 hidden sm:flex items-center gap-3 rounded-2xl border border-[#EAEAEA] bg-white/90 px-4 py-3 shadow-xl backdrop-blur-md">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FFF4EE] text-[#FF5500]"><Stethoscope size={18} /></div>
+            <div className="text-left">
+              <p className="text-[15px] font-bold leading-none text-[#0F0F10]">{stats[1].value}</p>
+              <p className="mt-1 text-[12px] text-[#52525B]">{stats[1].label}</p>
+            </div>
+          </div>
+          {/* Mobile stat row */}
+          <div className="mt-4 grid grid-cols-2 gap-3 sm:hidden">
+            {stats.map((s) => (
+              <div key={s.label} className="rounded-2xl border border-[#EAEAEA] bg-white px-4 py-3">
+                <p className="text-[16px] font-extrabold text-[#0F0F10]">{s.value}</p>
+                <p className="text-[12px] text-[#52525B]">{s.label}</p>
+              </div>
+            ))}
+          </div>
+        </Reveal>
       </div>
     </section>
   );
@@ -1564,16 +1577,18 @@ export default function App() {
   const closeVideo = useCallback(() => setVideo(null), []);
   const closeProof = useCallback(() => setProof(null), []);
 
+  const playReel = () => setVideo({ url: SITE_DATA.hero.showreelVideo, ratio: "16:9", title: "Contentify Showreel", slot: "[HERO_SHOWREEL_VIDEO_PLACEHOLDER]" });
   return (
     <div className="min-h-screen bg-white text-[#0F0F10] overflow-x-clip">
       <GlobalStyles />
       <Navbar />
       <main>
-        <Hero onPlay={() => setVideo({ url: SITE_DATA.hero.showreelVideo, ratio: "16:9", title: "Contentify Showreel", slot: "[HERO_SHOWREEL_VIDEO_PLACEHOLDER]" })} />
+        <Hero onPlay={playReel} />
         <Marquee />
         <BeforeAfter />
         <Services />
         <Results onProof={setProof} />
+        <Showreel onPlay={playReel} />
         <Portfolio onPlay={setCollection} />
         <Testimonials />
         <Process />
