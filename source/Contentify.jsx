@@ -29,8 +29,11 @@ const SITE_DATA = {
     tagline: "Authority-building content for doctors, clinics and growth-focused brands.",
     logo: "[LOGO_PLACEHOLDER]",          // e.g. "/logo.svg" — empty/placeholder renders the built-in wordmark
     logoAlt: "Contentify logo",
-    email: "[YOUR_EMAIL]",
-    whatsappNumber: "[WHATSAPP_NUMBER]", // digits only with country code, e.g. "919876543210"
+    email: "contentyfi@gmail.com",
+    whatsappNumber: "918490802451",      // digits only with country code
+    phoneDisplay: "+91 84908 02451",
+    address: "207, Blue Stone, Pursottam Nagar Society, Sagwadi, Nana Varachha, Surat, Gujarat 395013",
+    mapLink: "https://share.google/TFkTgWzzl6ZwJ3zA5",
     whatsappMessage: "Hi Contentify! I'd like a free strategy call.",
   },
 
@@ -1369,9 +1372,7 @@ function Contact() {
               <Magnetic href={waLink()} className="mt-10 w-full sm:w-auto rounded-full bg-[#25D366] px-6 py-3.5 text-[15px] font-semibold text-white hover:brightness-105">
                 <MessageCircle size={18} /> Chat on WhatsApp
               </Magnetic>
-              {isPlaceholder(SITE_DATA.brand.whatsappNumber) && (
-                <p className="mt-3 text-[12px] text-white/40">Set SITE_DATA.brand.whatsappNumber to route chats to you.</p>
-              )}
+              <ContactLinks dark className="mt-8 border-t border-white/10 pt-6" />
             </Reveal>
           </div>
 
@@ -1453,6 +1454,33 @@ function Contact() {
   );
 }
 
+/* Email, phone and studio address, as tappable links */
+function ContactLinks({ dark = false, className = "" }) {
+  const b = SITE_DATA.brand;
+  const tone = dark ? "text-white/80 hover:text-white" : "text-[#52525B] hover:text-[#FF5500]";
+  const icon = dark ? "text-[#FF6B1A]" : "text-[#FF5500]";
+  const items = [
+    { I: Mail, href: `mailto:${b.email}`, text: b.email },
+    { I: Phone, href: `tel:+${b.whatsappNumber}`, text: b.phoneDisplay },
+    { I: MapPin, href: b.mapLink, text: b.address, ext: true, sub: "Open in Google Maps" },
+  ];
+  return (
+    <ul className={`space-y-3 text-[14.5px] ${className}`}>
+      {items.map(({ I, href, text, ext, sub }) => (
+        <li key={href}>
+          <a href={href} {...(ext ? { target: "_blank", rel: "noreferrer" } : {})} className={`group flex items-start gap-2.5 transition-colors ${tone}`}>
+            <I size={16} className={`mt-0.5 shrink-0 ${icon}`} />
+            <span className="leading-snug">
+              {text}
+              {sub && <span className={`mt-1 block text-[12.5px] font-semibold ${dark ? "text-[#FF6B1A]" : "text-[#FF5500]"} group-hover:underline`}>{sub} →</span>}
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 /* ============================================================
    9. Footer
    ============================================================ */
@@ -1490,11 +1518,7 @@ function Footer() {
           </div>
           <div>
             <p className="text-[13px] font-semibold text-[#0F0F10]">Contact</p>
-            <ul className="mt-4 space-y-2.5 text-[14.5px] text-[#52525B]">
-              <li className="flex items-center gap-2"><Mail size={15} className="text-[#FF5500]" /> {SITE_DATA.brand.email}</li>
-              <li className="flex items-center gap-2"><Phone size={15} className="text-[#FF5500]" /> {SITE_DATA.brand.whatsappNumber}</li>
-              <li className="flex items-center gap-2"><Users size={15} className="text-[#FF5500]" /> Serving doctors & brands across India</li>
-            </ul>
+            <ContactLinks className="mt-4" />
           </div>
         </div>
         <div className="mt-14 flex flex-col items-center justify-between gap-3 border-t border-[#EAEAEA] pt-6 text-[13px] text-[#A1A1AA] sm:flex-row">
