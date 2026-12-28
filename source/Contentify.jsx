@@ -17,7 +17,7 @@ import {
   ArrowRight, ArrowUpRight, Play, X, Menu, Check, CheckCircle2, ShieldCheck,
   Instagram, Youtube, Linkedin, MessageCircle, Sparkles, Clapperboard, Box,
   Zap, Scissors, UserRound, Stethoscope, MapPin, TrendingUp, BadgeCheck,
-  Search, PenTool, Wand2, Rocket, Quote, Film, Users, Mail, Phone, Gem, Globe, Smartphone, FolderOpen, Camera, Volume2, VolumeX,
+  Search, PenTool, Wand2, Rocket, Quote, Film, Users, Mail, Phone, Gem, Globe, Smartphone, FolderOpen, Camera, Volume2, VolumeX, Plus,
 } from "lucide-react";
 
 /* ============================================================
@@ -218,6 +218,21 @@ const SITE_DATA = {
         { title: "Pregnancy, X & Y explained", id: "1N9Ts-U5SUu7peYWfSJIQ_wp2rrd_LO0d", cover: "covers/1N9Ts-U5SUu7peYWfSJIQ_wp2rrd_LO0d.jpg" },
       ],
     },
+  ],
+
+  // FAQ: shown on the page and sent to search engines as FAQPage data.
+  // Keep every answer true; no prices or guarantees unless you offer them.
+  faq: [
+    { q: "What does Contentify do?",
+      a: "Contentify is a content studio for doctors, clinics and brands. We plan, script and edit personal branding reels, patient testimonial videos, cinematic AI ads and AI UGC ads, built to turn views into enquiries." },
+    { q: "Where is Contentify based?",
+      a: "Our studio is at 207, Blue Stone, Pursottam Nagar Society, Sagwadi, Nana Varachha, Surat, Gujarat 395013. We work with doctors and clinics across Gujarat and India, and with brands in the USA." },
+    { q: "Do you work with doctors and clinics?",
+      a: "Yes, healthcare is our main focus. We have grown Instagram audiences for homeopathy and Ayurveda practices. For example, one clinic went from 550 to 55K followers in 3 months, and we edit patient testimonial films for clinics." },
+    { q: "What are cinematic AI ads?",
+      a: "You send a simple product photo and we turn it into a ready-to-post video ad with AI visuals, motion, music and editing, so you get a premium ad without a photoshoot or film crew. See the Before and After example on this page." },
+    { q: "How do I start a project?",
+      a: "Book a free 30-minute strategy call through the form on this page, message us on WhatsApp at +91 84908 02451, or email contentyfi@gmail.com. We reply within 24 hours." },
   ],
 
   // Before → After showcase (the section right under the hero).
@@ -503,14 +518,14 @@ function Navbar() {
     <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${scrolled ? "py-3" : "py-5"}`}>
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <nav className={`flex items-center justify-between rounded-full border px-4 py-2.5 sm:px-5 transition-all duration-300 ${scrolled ? "border-[#EAEAEA] bg-white/70 shadow-[0_8px_30px_-12px_rgba(15,15,16,0.12)] backdrop-blur-xl" : "border-transparent bg-transparent"}`}>
-          <button onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} aria-label="Back to top"><Logo /></button>
+          <a href="/" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }} aria-label="Contentify home"><Logo /></a>
           <ul className="hidden items-center gap-1 md:flex">
             {NAV.map((n) => (
               <li key={n.id}>
-                <button onClick={() => go(n.id)} className={`relative rounded-full px-4 py-2 text-[14px] font-medium transition-colors ${active === n.id ? "text-[#0F0F10]" : "text-[#52525B] hover:text-[#0F0F10]"}`}>
+                <a href={`#${n.id}`} onClick={(e) => { e.preventDefault(); go(n.id); }} className={`relative inline-block rounded-full px-4 py-2 text-[14px] font-medium transition-colors ${active === n.id ? "text-[#0F0F10]" : "text-[#52525B] hover:text-[#0F0F10]"}`}>
                   {n.label}
                   <span className={`absolute left-1/2 -bottom-0.5 h-1 w-1 -translate-x-1/2 rounded-full bg-[#FF5500] transition-opacity ${active === n.id ? "opacity-100" : "opacity-0"}`} />
-                </button>
+                </a>
               </li>
             ))}
           </ul>
@@ -526,9 +541,9 @@ function Navbar() {
         <div className={`md:hidden overflow-hidden transition-all duration-300 ${open ? "max-h-96 opacity-100 mt-2" : "max-h-0 opacity-0"}`}>
           <div className="rounded-3xl border border-[#EAEAEA] bg-white/90 p-3 backdrop-blur-xl">
             {NAV.map((n) => (
-              <button key={n.id} onClick={() => go(n.id)} className="flex w-full items-center justify-between rounded-2xl px-4 py-3 text-left text-[15px] font-medium text-[#0F0F10] hover:bg-[#FAFAFA]">
+              <a key={n.id} href={`#${n.id}`} onClick={(e) => { e.preventDefault(); go(n.id); }} className="flex w-full items-center justify-between rounded-2xl px-4 py-3 text-left text-[15px] font-medium text-[#0F0F10] hover:bg-[#FAFAFA]">
                 {n.label} <ArrowUpRight size={16} className="text-[#FF5500]" />
-              </button>
+              </a>
             ))}
             <button onClick={() => go("contact")} className={`${btnPrimary} mt-2 w-full`}>Book a Free Strategy Call</button>
           </div>
@@ -706,7 +721,7 @@ function BeforeAfter() {
             <div className={`absolute left-0 top-1/2 z-10 w-[33%] -translate-y-[30%] transition-all duration-1000 ${inView ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-8"}`}>
               <p className="mb-2 flex items-center gap-1.5 text-[14px] md:text-[16px] font-bold text-[#0F0F10]"><span className="h-2 w-2 rounded-full bg-[#FF8A1F]" /> Before</p>
               <div className="overflow-hidden rounded-[18px] border border-[#EAEAEA] bg-[#F7F3EE] shadow-[0_24px_50px_-24px_rgba(15,15,16,0.35)] -rotate-3">
-                <img src={pair.before} alt={pair.beforeAlt} className="aspect-[9/16] w-full object-cover" />
+                <img src={pair.before} alt={pair.beforeAlt} decoding="async" width="600" height="1067" className="aspect-[9/16] w-full object-cover" />
               </div>
               <p className="mt-3 text-center text-[12px] md:text-[13px] font-medium text-[#52525B]">{pair.beforeCaption}</p>
             </div>
@@ -721,7 +736,7 @@ function BeforeAfter() {
             <div className={`relative ml-[37%] w-[63%] transition-all duration-1000 delay-200 ${inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
               <p className="mb-2 flex items-center gap-2 text-[22px] md:text-[30px] font-extrabold tracking-[-0.02em] text-[#0F0F10]"><span className="h-2.5 w-2.5 rounded-full bg-[#FF5500]" /> After</p>
               <div className="relative overflow-hidden rounded-[24px] bg-[#0F0F10] shadow-[0_40px_80px_-30px_rgba(15,15,16,0.55)] ring-1 ring-black/5">
-                <video key={pair.after} ref={vid} src={pair.after} poster={pair.afterPoster} muted loop playsInline preload="metadata" className="aspect-[9/16] w-full object-cover" />
+                <video key={pair.after} ref={vid} src={pair.after} poster={pair.afterPoster} muted loop playsInline preload="none" className="aspect-[9/16] w-full object-cover" />
                 <span className="absolute left-3 top-3 flex items-center gap-1.5 rounded-full bg-black/40 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-md"><span className="h-1.5 w-1.5 rounded-full bg-[#FF5500] cf-blink" /> {pair.afterTag}</span>
                 <button onClick={toggleSound} aria-label={muted ? "Turn sound on" : "Turn sound off"} className="absolute bottom-3 right-3 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-[#0F0F10] shadow-lg transition-colors hover:bg-[#FF5500] hover:text-white">
                   {muted ? <VolumeX size={17} /> : <Volume2 size={17} />}
@@ -750,7 +765,7 @@ function Showreel({ onPlay }) {
           <div className="rounded-[28px] border border-[#EAEAEA] bg-white p-2 shadow-[0_40px_80px_-40px_rgba(15,15,16,0.25)]">
             <button onClick={onPlay} className="group relative block aspect-video w-full overflow-hidden rounded-[22px] bg-[#0F0F10]" aria-label="Play showreel" data-slot="[HERO_SHOWREEL_VIDEO_PLACEHOLDER]">
               {showreelPoster
-                ? <img src={showreelPoster} alt="" className="h-full w-full object-cover opacity-80 transition-transform duration-700 group-hover:scale-105" />
+                ? <img src={showreelPoster} alt="Showreel cover" loading="lazy" decoding="async" width="900" height="506" className="h-full w-full object-cover opacity-80 transition-transform duration-700 group-hover:scale-105" />
                 : <div className="absolute inset-0 cf-reel-bg" />}
               <div className="absolute inset-0 flex items-center justify-center">
                 <span className="relative flex h-20 w-20 items-center justify-center rounded-full bg-white text-[#FF5500] transition-transform duration-300 group-hover:scale-110">
@@ -1024,7 +1039,7 @@ function VideoCover({ item, videoId, coverSrc, big = false, compact = false, cla
       {/* film grain lines for a poster feel */}
       <div className="absolute inset-0 opacity-[0.07]" style={{ backgroundImage: "repeating-linear-gradient(0deg, #fff 0 1px, transparent 1px 3px)" }} />
       <Icon className="absolute -right-6 -bottom-6 text-white/10 transition-transform duration-700 group-hover:scale-110 group-hover:-rotate-6" size={big ? 260 : 170} strokeWidth={1} />
-      {src && imgOk && <img src={src} alt="" loading="lazy" onError={() => setFallback((f) => (f === 0 && local ? 1 : 2))} className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />}
+      {src && imgOk && <img src={src} alt="" loading="lazy" decoding="async" width="600" height="1067" onError={() => setFallback((f) => (f === 0 && local ? 1 : 2))} className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />}
       <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-black/10" />
 
       <div className={`absolute inset-0 flex flex-col ${big ? "p-5 md:p-6" : "p-4"}`}>
@@ -1149,7 +1164,7 @@ function CollectionPlayer({ item }) {
               <li key={v.id}>
                 <button onClick={() => { setI(k); setPlaying(true); }} className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-[13.5px] transition-colors ${k === i ? "bg-[#FFF4EE] font-semibold text-[#E04A00]" : "text-[#0F0F10] hover:bg-[#FAFAFA]"}`}>
                   <span className={`relative h-12 w-9 shrink-0 overflow-hidden rounded-lg bg-[#F4F4F5] ${k === i ? "ring-2 ring-[#FF5500]" : ""}`}>
-                    {v.cover && <img src={v.cover} alt="" loading="lazy" className="h-full w-full object-cover" />}
+                    {v.cover && <img src={v.cover} alt="" loading="lazy" decoding="async" width="96" height="170" className="h-full w-full object-cover" />}
                     {k === i && <span className="absolute inset-0 flex items-center justify-center bg-black/30 text-white"><Play size={11} fill="currentColor" /></span>}
                   </span>
                   <span className="min-w-0 truncate">{v.title}</span>
@@ -1190,7 +1205,7 @@ function InlinePlayer({ url, poster, slot, ratio = "16:9" }) {
   if (playing) return <VideoFrame url={url} poster={poster} slot={slot} />;
   return (
     <button onClick={() => setPlaying(true)} className={`group relative block w-full overflow-hidden rounded-2xl bg-[#0F0F10] ${vertical ? "aspect-[9/16]" : "aspect-video"}`} aria-label="Play testimonial" data-slot={slot}>
-      {poster ? <img src={poster} alt="" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" /> : <div className="absolute inset-0 cf-reel-bg" />}
+      {poster ? <img src={poster} alt="Doctor testimonial video cover" loading="lazy" decoding="async" width="600" height="1067" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" /> : <div className="absolute inset-0 cf-reel-bg" />}
       <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
       <span className="absolute inset-0 flex items-center justify-center">
         <span className="relative flex h-20 w-20 items-center justify-center rounded-full bg-white text-[#FF5500] shadow-2xl transition-transform group-hover:scale-110">
@@ -1489,6 +1504,84 @@ function ContactLinks({ dark = false, className = "" }) {
 }
 
 /* ============================================================
+   FAQ
+   ============================================================ */
+function FAQ() {
+  const [open, setOpen] = useState(0);
+  return (
+    <section id="faq" className="bg-white py-24 md:py-32">
+      <div className="mx-auto max-w-3xl px-4 sm:px-6">
+        <SectionHead center kicker="FAQ" title="Questions doctors and brands ask us." sub="Short answers. For anything else, message us on WhatsApp." />
+        <div className="divide-y divide-[#EAEAEA] rounded-[28px] border border-[#EAEAEA] bg-white">
+          {SITE_DATA.faq.map((f, i) => (
+            <div key={f.q} className="px-5 md:px-7">
+              <h3>
+                <button onClick={() => setOpen(open === i ? -1 : i)} aria-expanded={open === i} className="flex w-full items-center justify-between gap-4 py-5 text-left text-[16.5px] font-bold text-[#0F0F10]">
+                  {f.q}
+                  <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#EAEAEA] text-[#FF5500] transition-transform ${open === i ? "rotate-45" : ""}`}><Plus size={16} /></span>
+                </button>
+              </h3>
+              <div className={`grid transition-all duration-300 ${open === i ? "grid-rows-[1fr] pb-5" : "grid-rows-[0fr]"}`}>
+                <p className="overflow-hidden text-[15px] leading-relaxed text-[#52525B]">{f.a}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ============================================================
+   Structured data (JSON-LD) for search engines, built from SITE_DATA
+   ============================================================ */
+const SITE_URL = "https://www.contentyfi.com/";
+function StructuredData() {
+  const b = SITE_DATA.brand;
+  const graph = [
+    {
+      "@type": "ProfessionalService",
+      "@id": `${SITE_URL}#business`,
+      name: b.name,
+      alternateName: ["Contentyfi", "contentyfi.com"],
+      url: SITE_URL,
+      logo: `${SITE_URL}logo.png`,
+      image: `${SITE_URL}og-image.jpg`,
+      description: "Content studio in Surat for doctors, clinics and brands: personal branding reels, patient testimonial films, cinematic AI ads, AI UGC ads and video editing.",
+      email: b.email,
+      telephone: "+91-84908-02451",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "207, Blue Stone, Pursottam Nagar Society, Sagwadi, Nana Varachha",
+        addressLocality: "Surat",
+        addressRegion: "Gujarat",
+        postalCode: "395013",
+        addressCountry: "IN",
+      },
+      hasMap: b.mapLink,
+      areaServed: [{ "@type": "Country", name: "India" }, { "@type": "Country", name: "United States" }],
+      knowsAbout: ["Personal branding for doctors", "Healthcare marketing", "Instagram growth", "Patient testimonial videos", "Cinematic AI ads", "AI UGC ads", "Video editing"],
+      makesOffer: ["Personal Branding for Doctors", "Cinematic AI Ads", "AI UGC Ads", "Patient Testimonial Videos", "Video Editing"].map((n) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: n } })),
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}#website`,
+      url: SITE_URL,
+      name: b.name,
+      alternateName: "Contentyfi",
+      inLanguage: "en-IN",
+      publisher: { "@id": `${SITE_URL}#business` },
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${SITE_URL}#faq`,
+      mainEntity: SITE_DATA.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+    },
+  ];
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@graph": graph }) }} />;
+}
+
+/* ============================================================
    9. Footer
    ============================================================ */
 function Footer() {
@@ -1519,7 +1612,7 @@ function Footer() {
             <p className="text-[13px] font-semibold text-[#0F0F10]">Explore</p>
             <ul className="mt-4 space-y-2.5">
               {[...NAV, { id: "contact", label: "Start a Project" }].map((n) => (
-                <li key={n.id}><button onClick={() => scrollToId(n.id)} className="text-[14.5px] text-[#52525B] hover:text-[#FF5500]">{n.label}</button></li>
+                <li key={n.id}><a href={`#${n.id}`} onClick={(e) => { e.preventDefault(); scrollToId(n.id); }} className="text-[14.5px] text-[#52525B] hover:text-[#FF5500]">{n.label}</a></li>
               ))}
             </ul>
           </div>
@@ -1542,7 +1635,6 @@ function Footer() {
    ============================================================ */
 const GlobalStyles = () => (
   <style>{`
-    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
     html { scroll-behavior: smooth; }
     body { font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif; background:#fff; color:#0F0F10; -webkit-font-smoothing: antialiased; }
     ::selection { background:#FF5500; color:#fff; }
@@ -1623,6 +1715,8 @@ export default function App() {
         <Portfolio onPlay={setCollection} />
         <Testimonials />
         <Process />
+        <FAQ />
+        <StructuredData />
         <Contact />
       </main>
       <Footer />
