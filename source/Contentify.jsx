@@ -41,8 +41,9 @@ const SITE_DATA = {
   },
 
   hero: {
-    showreelVideo: "[HERO_SHOWREEL_VIDEO_PLACEHOLDER]",
-    showreelPoster: "",                   // optional poster image URL
+    // Swap in your real showreel later (Drive, YouTube, Vimeo or .mp4 link).
+    showreelVideo: "https://drive.google.com/file/d/16d3_ZOZWHyI3iEU_wWU8ou-wMxOH1qoS/view",
+    showreelPoster: "covers/16d3_ZOZWHyI3iEU_wWU8ou-wMxOH1qoS.jpg",
     stats: [
       { value: "370K+", label: "Combined audience built" },
       { value: "Healthcare & D2C", label: "Specialists" },
@@ -589,7 +590,6 @@ function Hero({ onPlay }) {
               </div>
               <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between text-left">
                 <p className="text-[13px] text-white/70">Personal branding · AI ads · Testimonials</p>
-                <p className="hidden sm:block text-[13px] text-white/70">1:24</p>
               </div>
             </button>
           </div>
