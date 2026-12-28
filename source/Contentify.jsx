@@ -204,12 +204,19 @@ const SITE_DATA = {
     },
     {
       title: "Patient Testimonial Films",
-      client: "Healthcare clients",
+      client: "Clinics in Gujarat",
       category: "Patient Testimonials",
-      ratio: "16:9",
+      ratio: "9:16",
       hook: "Real patient stories, edited for trust and clarity, not hype.",
-      folder: "[PATIENT_TESTIMONIAL_FOLDER_LINK]",
-      videos: [],
+      folder: "https://drive.google.com/drive/folders/1BMUHfdwnID9Y8OYHNf5wWmn3mZW0iU7Y",
+      videos: [
+        { title: "Hair fall · Dr. Kaushik Savaliya", id: "1m-g4WAqTCcyMKKn6Gj7akM_Nx2ENpVoT", cover: "covers/1m-g4WAqTCcyMKKn6Gj7akM_Nx2ENpVoT.jpg" },
+        { title: "Patient story · Dr. Vishal Pandya", id: "1ORNfeKcmYoOgCeUBnR-JepoSB3J7PlKu", cover: "covers/1ORNfeKcmYoOgCeUBnR-JepoSB3J7PlKu.jpg" },
+        { title: "SATVA Homeopathic patients", id: "1FJVkGclOqVQjZ19Plsgh_oBz17YWPyqF", cover: "covers/1FJVkGclOqVQjZ19Plsgh_oBz17YWPyqF.jpg" },
+        { title: "6 months of ringworm (ધાધર)", id: "1KudJrLLbh3zMVTvkTqNwq5918g1YkdS9", cover: "covers/1KudJrLLbh3zMVTvkTqNwq5918g1YkdS9.jpg" },
+        { title: "KAPIRA hair tincture", id: "13XvZjSxah_0tppGPoK-ZucL0GVrnXniB", cover: "covers/13XvZjSxah_0tppGPoK-ZucL0GVrnXniB.jpg" },
+        { title: "Pregnancy, X & Y explained", id: "1N9Ts-U5SUu7peYWfSJIQ_wp2rrd_LO0d", cover: "covers/1N9Ts-U5SUu7peYWfSJIQ_wp2rrd_LO0d.jpg" },
+      ],
     },
   ],
 
