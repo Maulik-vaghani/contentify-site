@@ -434,13 +434,15 @@ function Modal({ open, onClose, children, label }) {
   }, [open, onClose]);
   if (!open) return null;
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 cf-fade" role="dialog" aria-modal="true" aria-label={label}>
-      <div className="absolute inset-0 bg-[#0F0F10]/70 backdrop-blur-sm" onClick={onClose} />
-      <div className="relative w-full max-w-4xl cf-pop">
-        <button onClick={onClose} aria-label="Close" className="absolute -top-12 right-0 flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#0F0F10] hover:bg-[#FF5500] hover:text-white transition-colors">
-          <X size={18} />
-        </button>
-        {children}
+    <div className="fixed inset-0 z-[100] overflow-y-auto overscroll-contain cf-fade" role="dialog" aria-modal="true" aria-label={label}>
+      <div className="fixed inset-0 bg-[#0F0F10]/70 backdrop-blur-sm" onClick={onClose} />
+      <button onClick={onClose} aria-label="Close" className="fixed right-3 top-3 z-[110] flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#0F0F10] shadow-lg transition-colors hover:bg-[#FF5500] hover:text-white sm:right-5 sm:top-5">
+        <X size={18} />
+      </button>
+      <div className="pointer-events-none relative flex min-h-full items-center justify-center px-3 pb-4 pt-[68px] sm:p-4 sm:pt-20">
+        <div className="pointer-events-auto relative w-full max-w-4xl cf-pop">
+          {children}
+        </div>
       </div>
     </div>
   );
@@ -518,7 +520,7 @@ function Navbar() {
     <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${scrolled ? "py-3" : "py-5"}`}>
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <nav className={`flex items-center justify-between rounded-full border px-4 py-2.5 sm:px-5 transition-all duration-300 ${scrolled ? "border-[#EAEAEA] bg-white/70 shadow-[0_8px_30px_-12px_rgba(15,15,16,0.12)] backdrop-blur-xl" : "border-transparent bg-transparent"}`}>
-          <a href="/" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }} aria-label="Contentify home"><Logo /></a>
+          <a href="/" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }} aria-label="Contentify home" className="flex min-h-[44px] items-center"><Logo /></a>
           <ul className="hidden items-center gap-1 md:flex">
             {NAV.map((n) => (
               <li key={n.id}>
@@ -665,9 +667,9 @@ function BeforeAfter() {
   ];
 
   return (
-    <section id="before-after" className="relative overflow-hidden bg-white py-24 md:py-32">
+    <section id="before-after" className="relative overflow-hidden bg-white py-16 md:py-32">
       <Blob className="-left-16 -top-16 w-56 md:w-72" d="M45,-58C58,-48,68,-33,72,-16C76,1,74,20,64,34C54,48,36,58,17,64C-2,70,-23,72,-40,63C-57,54,-70,34,-73,13C-76,-8,-69,-29,-56,-44C-43,-59,-22,-68,-3,-64C16,-60,32,-68,45,-58Z" />
-      <Blob className="-bottom-36 -right-28 w-64 md:w-80" d="M41,-52C53,-41,62,-27,67,-10C72,7,73,27,63,41C53,55,32,63,11,67C-10,71,-31,71,-46,60C-61,49,-70,27,-71,6C-72,-15,-65,-36,-51,-48C-37,-60,-18,-63,-1,-62C16,-61,29,-63,41,-52Z" />
+      <Blob className="hidden md:block -bottom-36 -right-28 w-64 md:w-80" d="M41,-52C53,-41,62,-27,67,-10C72,7,73,27,63,41C53,55,32,63,11,67C-10,71,-31,71,-46,60C-61,49,-70,27,-71,6C-72,-15,-65,-36,-51,-48C-37,-60,-18,-63,-1,-62C16,-61,29,-63,41,-52Z" />
 
       <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:gap-10">
         {/* Copy */}
@@ -737,7 +739,7 @@ function BeforeAfter() {
               <p className="mb-2 flex items-center gap-2 text-[22px] md:text-[30px] font-extrabold tracking-[-0.02em] text-[#0F0F10]"><span className="h-2.5 w-2.5 rounded-full bg-[#FF5500]" /> After</p>
               <div className="relative overflow-hidden rounded-[24px] bg-[#0F0F10] shadow-[0_40px_80px_-30px_rgba(15,15,16,0.55)] ring-1 ring-black/5">
                 <video key={pair.after} ref={vid} src={pair.after} poster={pair.afterPoster} muted loop playsInline preload="none" className="aspect-[9/16] w-full object-cover" />
-                <span className="absolute left-3 top-3 flex items-center gap-1.5 rounded-full bg-black/40 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-md"><span className="h-1.5 w-1.5 rounded-full bg-[#FF5500] cf-blink" /> {pair.afterTag}</span>
+                <span className="absolute left-3 top-3 flex items-center gap-1.5 rounded-full bg-black/40 px-2.5 py-1 text-[12px] font-semibold text-white backdrop-blur-md"><span className="h-1.5 w-1.5 rounded-full bg-[#FF5500] cf-blink" /> {pair.afterTag}</span>
                 <button onClick={toggleSound} aria-label={muted ? "Turn sound on" : "Turn sound off"} className="absolute bottom-3 right-3 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-[#0F0F10] shadow-lg transition-colors hover:bg-[#FF5500] hover:text-white">
                   {muted ? <VolumeX size={17} /> : <Volume2 size={17} />}
                 </button>
@@ -757,7 +759,7 @@ function BeforeAfter() {
 function Showreel({ onPlay }) {
   const { stats, showreelPoster } = SITE_DATA.hero;
   return (
-    <section id="showreel" className="bg-white py-20 md:py-28">
+    <section id="showreel" className="bg-white py-14 md:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <SectionHead center kicker="Showreel" title="See the work in motion." sub="A quick look at the ads and edits behind these results." />
         {/* Hero showreel container */}
@@ -842,7 +844,7 @@ function ServiceCard({ className = "", icon: Icon, tag, title, desc, bullets, ch
 
 function Services() {
   return (
-    <section id="services" className="py-24 md:py-32">
+    <section id="services" className="py-16 md:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <SectionHead
           kicker="What we do"
@@ -865,11 +867,11 @@ function Services() {
                 "Weekly posting, analytics review & iteration",
               ]}
             >
-              <div className="mt-7 grid grid-cols-3 gap-3">
+              <div className="mt-7 grid grid-cols-3 gap-2 sm:gap-3">
                 {[["70K+", "Surat · ~1 yr"], ["42K+", "Rajkot · 6–7 mo"], ["2.36L+", "Surat · growth phase"]].map(([v, l]) => (
-                  <div key={l} className="rounded-2xl border border-[#EAEAEA] bg-[#FAFAFA] p-4">
-                    <p className="text-[20px] md:text-[26px] font-extrabold tracking-tight text-[#0F0F10]">{v}</p>
-                    <p className="mt-1 text-[11.5px] md:text-[12.5px] text-[#52525B]">{l}</p>
+                  <div key={l} className="min-w-0 rounded-2xl border border-[#EAEAEA] bg-[#FAFAFA] p-3 sm:p-4">
+                    <p className="text-[17px] min-[380px]:text-[19px] sm:text-[22px] md:text-[26px] font-extrabold tracking-tight text-[#0F0F10] whitespace-nowrap">{v}</p>
+                    <p className="mt-1 text-[12px] md:text-[12.5px] leading-snug text-[#52525B]">{l}</p>
                   </div>
                 ))}
               </div>
@@ -918,8 +920,8 @@ function CaseCard({ c, onProof, i }) {
               <span className="truncate">{c.name}</span> <BadgeCheck size={16} className="shrink-0 text-[#FF5500]" />
             </h3>
             <div className="mt-1 flex flex-wrap gap-1.5">
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#FAFAFA] border border-[#EAEAEA] px-2 py-0.5 text-[11.5px] text-[#52525B]"><Stethoscope size={11} /> {c.specialty}</span>
-              {!isPlaceholder(c.city) && <span className="inline-flex items-center gap-1 rounded-full bg-[#FAFAFA] border border-[#EAEAEA] px-2 py-0.5 text-[11.5px] text-[#52525B]"><MapPin size={11} /> {c.city}</span>}
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#FAFAFA] border border-[#EAEAEA] px-2 py-0.5 text-[12px] text-[#52525B]"><Stethoscope size={11} /> {c.specialty}</span>
+              {!isPlaceholder(c.city) && <span className="inline-flex items-center gap-1 rounded-full bg-[#FAFAFA] border border-[#EAEAEA] px-2 py-0.5 text-[12px] text-[#52525B]"><MapPin size={11} /> {c.city}</span>}
             </div>
           </div>
         </div>
@@ -944,15 +946,15 @@ function CaseCard({ c, onProof, i }) {
 
         <p className="mt-5 text-[14.5px] leading-relaxed text-[#52525B]">{c.summary}</p>
         <div className="mt-4 flex flex-wrap gap-1.5">
-          {c.services.map((s) => <span key={s} className="rounded-full bg-[#FFF4EE] px-2.5 py-1 text-[11.5px] font-medium text-[#E04A00]">{s}</span>)}
+          {c.services.map((s) => <span key={s} className="rounded-full bg-[#FFF4EE] px-2.5 py-1 text-[12px] font-medium text-[#E04A00]">{s}</span>)}
         </div>
 
         <div className="mt-auto pt-7 grid grid-cols-2 gap-2">
           <a href={isPlaceholder(c.instagram) ? "#" : c.instagram} target="_blank" rel="noreferrer" data-slot="[INSERT_IG_LINK]"
-             className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#EAEAEA] px-3 py-2.5 text-[13px] font-semibold text-[#0F0F10] transition-colors hover:border-[#0F0F10]">
+             className="inline-flex min-h-[44px] items-center whitespace-nowrap justify-center gap-1.5 rounded-full border border-[#EAEAEA] px-2 py-2.5 text-[12.5px] min-[360px]:px-3 min-[360px]:text-[13px] font-semibold text-[#0F0F10] transition-colors hover:border-[#0F0F10]">
             <Instagram size={15} /> Profile
           </a>
-          <button onClick={() => onProof(c)} className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#0F0F10] px-3 py-2.5 text-[13px] font-semibold text-white transition-colors hover:bg-[#FF5500]">
+          <button onClick={() => onProof(c)} className="inline-flex min-h-[44px] items-center whitespace-nowrap justify-center gap-1.5 rounded-full bg-[#0F0F10] px-2 py-2.5 text-[12.5px] min-[360px]:px-3 min-[360px]:text-[13px] font-semibold text-white transition-colors hover:bg-[#FF5500]">
             <ShieldCheck size={15} /> Verified Proof
           </button>
         </div>
@@ -964,7 +966,7 @@ function CaseCard({ c, onProof, i }) {
 function Results({ onProof }) {
   const total = SITE_DATA.caseStudies.reduce((a, c) => a + (c.followers || 0), 0);
   return (
-    <section id="results" className="bg-[#FAFAFA] py-24 md:py-32 border-y border-[#EAEAEA]">
+    <section id="results" className="bg-[#FAFAFA] py-16 md:py-32 border-y border-[#EAEAEA]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <SectionHead
@@ -1044,11 +1046,11 @@ function VideoCover({ item, videoId, coverSrc, big = false, compact = false, cla
 
       <div className={`absolute inset-0 flex flex-col ${big ? "p-5 md:p-6" : "p-4"}`}>
         <div className="flex items-start justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[11.5px] font-semibold text-white backdrop-blur-md"><Icon size={12} /> {item.category}</span>
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[12px] font-semibold text-white backdrop-blur-md"><Icon size={12} /> {item.category}</span>
           {(item.region || count > 1) && (
             <span className="flex shrink-0 gap-1.5">
-              {item.region && <span className="rounded-full bg-[#FF5500] px-2.5 py-1 text-[11px] font-bold text-white">{item.region}</span>}
-              {count > 1 && <span className="rounded-full bg-black/50 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-md">{count} videos</span>}
+              {item.region && <span className="rounded-full bg-[#FF5500] px-2.5 py-1 text-[12px] font-bold text-white">{item.region}</span>}
+              {count > 1 && <span className="rounded-full bg-black/50 px-2.5 py-1 text-[12px] font-semibold text-white backdrop-blur-md">{count} videos</span>}
             </span>
           )}
         </div>
@@ -1079,18 +1081,18 @@ function Portfolio({ onPlay }) {
   const choose = (f) => { if (f === filter) return; setAnim(true); setTimeout(() => { setFilter(f); setAnim(false); }, 180); };
 
   return (
-    <section id="work" className="py-24 md:py-32">
+    <section id="work" className="py-16 md:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <SectionHead
           kicker="AI ads & video work"
           title={<>Built to stop the thumb. <span className="text-[#A1A1AA]">Edited to hold it.</span></>}
           sub="Cinematic AI films, luxury jewelry ads, motion ads, AI UGC and doctor-led reels, for brands in India and the USA."
         />
-        <Reveal className="-mx-4 mb-10 overflow-x-auto px-4 pb-2">
-          <div className="flex w-max gap-2 rounded-full border border-[#EAEAEA] bg-[#FAFAFA] p-1.5">
+        <Reveal className="-mx-4 mb-10 overflow-x-auto px-4 pb-2 [mask-image:linear-gradient(to_right,black_82%,transparent)] md:[mask-image:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div className="mr-10 flex w-max gap-2 rounded-full border border-[#EAEAEA] bg-[#FAFAFA] p-1.5 md:mr-0">
             {FILTERS.map((f) => (
               <button key={f} onClick={() => choose(f)}
-                className={`rounded-full px-4 py-2 text-[13.5px] font-semibold whitespace-nowrap transition-all duration-300 ${filter === f ? "bg-[#FF5500] text-white shadow-[0_6px_16px_-6px_rgba(255,85,0,0.7)]" : "text-[#52525B] hover:text-[#0F0F10] hover:bg-white"}`}>
+                className={`min-h-[44px] rounded-full px-4 py-2.5 text-[13.5px] font-semibold whitespace-nowrap transition-all duration-300 ${filter === f ? "bg-[#FF5500] text-white shadow-[0_6px_16px_-6px_rgba(255,85,0,0.7)]" : "text-[#52525B] hover:text-[#0F0F10] hover:bg-white"}`}>
                 {f}
               </button>
             ))}
@@ -1143,11 +1145,11 @@ function CollectionPlayer({ item }) {
       <div className={`grid gap-0 ${vids.length > 1 ? (vertical ? "md:grid-cols-[minmax(0,1fr)_260px]" : "md:grid-cols-[minmax(0,1fr)_240px]") : ""}`}>
         <div className="bg-[#0F0F10] p-3 sm:p-4">
           {cur && !playing ? (
-            <button onClick={() => setPlaying(true)} aria-label={`Play ${cur.title}`} className={`group relative mx-auto block overflow-hidden rounded-2xl text-left ${vertical ? "aspect-[9/16] h-[62vh] max-w-full" : "aspect-video w-full"}`}>
+            <button onClick={() => setPlaying(true)} aria-label={`Play ${cur.title}`} className={`group relative mx-auto block overflow-hidden rounded-2xl text-left ${vertical ? "aspect-[9/16] h-[58vh] max-w-full sm:h-[62vh]" : "aspect-video w-full"}`}>
               <VideoCover key={cur.id} item={{ ...item, cover: "", coverTitle: cur.title, videos: [cur] }} videoId={cur.id} coverSrc={cur.cover} big className="h-full w-full" />
             </button>
           ) : cur ? (
-            <div className={`relative mx-auto overflow-hidden rounded-2xl bg-black ${vertical ? "aspect-[9/16] h-[62vh] max-w-full" : "aspect-video w-full"}`}>
+            <div className={`relative mx-auto overflow-hidden rounded-2xl bg-black ${vertical ? "aspect-[9/16] h-[58vh] max-w-full sm:h-[62vh]" : "aspect-video w-full"}`}>
               <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center">
                 <span className="h-6 w-6 animate-spin rounded-full border-2 border-white/20 border-t-[#FF5500]" />
                 <a href={`https://drive.google.com/file/d/${cur.id}/view`} target="_blank" rel="noreferrer" className="text-[12.5px] text-white/50 underline">Not loading? Watch on Google Drive</a>
@@ -1223,7 +1225,7 @@ function Testimonials() {
   const real = all.filter((t) => !isPlaceholder(t.video));
   const list = real.length ? real : all;
   return (
-    <section id="testimonials" className="bg-[#FAFAFA] py-24 md:py-32 border-y border-[#EAEAEA]">
+    <section id="testimonials" className="bg-[#FAFAFA] py-16 md:py-32 border-y border-[#EAEAEA]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <SectionHead center kicker="In their words" title="What doctors say about us." sub="Unscripted. Hear it straight from the practitioners we partner with." />
         <div className={`grid grid-cols-1 gap-6 ${list.length > 1 && !list.some((t) => t.ratio === "9:16") ? "lg:grid-cols-2" : ""}`}>
@@ -1298,7 +1300,7 @@ const STEPS = [
 ];
 function Process() {
   return (
-    <section className="py-24 md:py-32">
+    <section className="py-16 md:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <SectionHead kicker="How Contentify works" title={<>From first call to first lead <span className="text-[#A1A1AA]">in four steps.</span></>} />
         <div className="relative grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
@@ -1370,7 +1372,7 @@ function Contact() {
   const input = "w-full rounded-2xl border bg-white px-4 py-3.5 text-[16px] text-[#0F0F10] placeholder:text-[#A1A1AA] outline-none transition-all focus:border-[#FF5500] focus:ring-4 focus:ring-[#FF5500]/10";
 
   return (
-    <section id="contact" className="py-24 md:py-32">
+    <section id="contact" className="py-16 md:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="grid grid-cols-1 overflow-hidden rounded-[32px] border border-[#EAEAEA] lg:grid-cols-5">
           {/* Left — pitch */}
@@ -1487,10 +1489,10 @@ function ContactLinks({ dark = false, className = "" }) {
     { I: MapPin, href: b.mapLink, text: b.address, ext: true, sub: "Open in Google Maps" },
   ];
   return (
-    <ul className={`space-y-3 text-[14.5px] ${className}`}>
+    <ul className={`text-[14.5px] ${className}`}>
       {items.map(({ I, href, text, ext, sub }) => (
         <li key={href}>
-          <a href={href} {...(ext ? { target: "_blank", rel: "noreferrer" } : {})} className={`group flex items-start gap-2.5 transition-colors ${tone}`}>
+          <a href={href} {...(ext ? { target: "_blank", rel: "noreferrer" } : {})} className={`group flex min-h-[44px] items-start gap-2.5 py-2.5 transition-colors ${tone}`}>
             <I size={16} className={`mt-0.5 shrink-0 ${icon}`} />
             <span className="leading-snug">
               {text}
@@ -1509,7 +1511,7 @@ function ContactLinks({ dark = false, className = "" }) {
 function FAQ() {
   const [open, setOpen] = useState(0);
   return (
-    <section id="faq" className="bg-white py-24 md:py-32">
+    <section id="faq" className="bg-white py-16 md:py-32">
       <div className="mx-auto max-w-3xl px-4 sm:px-6">
         <SectionHead center kicker="FAQ" title="Questions doctors and brands ask us." sub="Short answers. For anything else, message us on WhatsApp." />
         <div className="divide-y divide-[#EAEAEA] rounded-[28px] border border-[#EAEAEA] bg-white">
@@ -1610,9 +1612,9 @@ function Footer() {
           </div>
           <div>
             <p className="text-[13px] font-semibold text-[#0F0F10]">Explore</p>
-            <ul className="mt-4 space-y-2.5">
+            <ul className="mt-2">
               {[...NAV, { id: "contact", label: "Start a Project" }].map((n) => (
-                <li key={n.id}><a href={`#${n.id}`} onClick={(e) => { e.preventDefault(); scrollToId(n.id); }} className="text-[14.5px] text-[#52525B] hover:text-[#FF5500]">{n.label}</a></li>
+                <li key={n.id}><a href={`#${n.id}`} onClick={(e) => { e.preventDefault(); scrollToId(n.id); }} className="inline-flex min-h-[44px] items-center text-[14.5px] text-[#52525B] hover:text-[#FF5500]">{n.label}</a></li>
               ))}
             </ul>
           </div>
