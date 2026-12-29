@@ -17,7 +17,7 @@ import {
   ArrowRight, ArrowUpRight, Play, X, Menu, Check, CheckCircle2, ShieldCheck,
   Instagram, Youtube, Linkedin, MessageCircle, Sparkles, Clapperboard, Box,
   Zap, Scissors, UserRound, Stethoscope, MapPin, TrendingUp, BadgeCheck,
-  Search, PenTool, Wand2, Rocket, Quote, Film, Users, Mail, Phone, Gem, Globe, Smartphone, FolderOpen, Camera, Volume2, VolumeX, Plus,
+  Search, PenTool, Wand2, Rocket, Quote, Film, Users, Mail, Phone, Gem, Globe, Smartphone, FolderOpen, Camera, Volume2, VolumeX, Plus, Pause, Maximize,
 } from "lucide-react";
 
 /* ============================================================
@@ -294,13 +294,19 @@ const waLink = (text) => {
   return isPlaceholder(n) ? `https://wa.me/?text=${msg}` : `https://wa.me/${n}?text=${msg}`;
 };
 
+const driveId = (url) => (String(url || "").match(/drive\.google\.com\/file\/d\/([\w-]+)/) || [])[1] || null;
+/* Every Drive video also lives on this site as a 1080p MP4 (videos/<Drive id>.mp4),
+   so it plays in the site's own player instead of Drive's. */
+const localVideo = (id) => `videos/${id}.mp4`;
+
 const toEmbed = (url) => {
   if (isPlaceholder(url)) return null;
   const yt = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{6,})/);
   if (yt) return { type: "iframe", src: `https://www.youtube.com/embed/${yt[1]}?autoplay=1&rel=0` };
   const vm = url.match(/vimeo\.com\/(\d+)/);
   if (vm) return { type: "iframe", src: `https://player.vimeo.com/video/${vm[1]}?autoplay=1` };
-  if (/drive\.google\.com/.test(url)) return { type: "iframe", src: url.replace("/view", "/preview") };
+  const did = driveId(url);
+  if (did) return { type: "video", src: localVideo(did), fallback: `https://drive.google.com/file/d/${did}/view` };
   return { type: "video", src: url };
 };
 
@@ -448,6 +454,88 @@ function Modal({ open, onClose, children, label }) {
   );
 }
 
+
+/* Site video player: no controls over the picture. Tap the video to pause or play;
+   a slim bar along the bottom edge shows progress, sound and full screen,
+   and fades away while the video plays. */
+const fmtTime = (t) => { t = Math.max(0, Math.floor(t || 0)); return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`; };
+
+function SitePlayer({ src, poster, title = "Video", fallback, fit = "contain", className = "" }) {
+  const box = useRef(null);
+  const vid = useRef(null);
+  const hideT = useRef(0);
+  const [paused, setPaused] = useState(true);
+  const [muted, setMuted] = useState(false);
+  const [bar, setBar] = useState(true);
+  const [t, setT] = useState(0);
+  const [dur, setDur] = useState(0);
+  const [busy, setBusy] = useState(true);
+  const [failed, setFailed] = useState(false);
+
+  const showBar = useCallback(() => {
+    setBar(true);
+    clearTimeout(hideT.current);
+    hideT.current = setTimeout(() => { if (vid.current && !vid.current.paused) setBar(false); }, 2200);
+  }, []);
+  useEffect(() => {
+    const v = vid.current; if (!v) return;
+    setFailed(false); setBusy(true); setT(0);
+    const p = v.play(); if (p && p.catch) p.catch(() => { v.muted = true; setMuted(true); v.play().catch(() => setPaused(true)); });
+    return () => clearTimeout(hideT.current);
+  }, [src]);
+
+  const toggle = () => { const v = vid.current; if (!v) return; v.paused ? v.play().catch(() => {}) : v.pause(); showBar(); };
+  const seek = (e) => { const v = vid.current; if (!v || !dur) return; v.currentTime = (Number(e.target.value) / 1000) * dur; setT(v.currentTime); showBar(); };
+  const toggleMute = (e) => { e.stopPropagation(); const v = vid.current; if (!v) return; v.muted = !v.muted; setMuted(v.muted); showBar(); };
+  const full = (e) => {
+    e.stopPropagation(); const v = vid.current, b = box.current;
+    if (document.fullscreenElement) return document.exitFullscreen();
+    if (b && b.requestFullscreen) b.requestFullscreen().catch(() => v && v.webkitEnterFullscreen && v.webkitEnterFullscreen());
+    else if (v && v.webkitEnterFullscreen) v.webkitEnterFullscreen();
+  };
+
+  return (
+    <div ref={box} className={`group/sp relative h-full w-full select-none overflow-hidden bg-black ${className}`} onMouseMove={showBar}>
+      <video
+        ref={vid} src={src} poster={poster || undefined} playsInline autoPlay preload="auto" title={title}
+        className={`h-full w-full ${fit === "cover" ? "object-cover" : "object-contain"}`}
+        onClick={toggle}
+        onPlay={() => { setPaused(false); showBar(); }}
+        onPause={() => { setPaused(true); setBar(true); clearTimeout(hideT.current); }}
+        onWaiting={() => setBusy(true)} onPlaying={() => setBusy(false)} onCanPlay={() => setBusy(false)}
+        onLoadedMetadata={(e) => setDur(e.currentTarget.duration || 0)}
+        onTimeUpdate={(e) => setT(e.currentTarget.currentTime)}
+        onEnded={() => { setPaused(true); setBar(true); }}
+        onError={() => { setFailed(true); setBusy(false); }}
+      />
+      {busy && !failed && <span className="pointer-events-none absolute right-3 top-3 h-5 w-5 animate-spin rounded-full border-2 border-white/25 border-t-[#FF5500]" aria-hidden />}
+      {failed && (
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-black/80 p-6 text-center">
+          <p className="text-[14px] font-semibold text-white">This video could not load.</p>
+          {fallback && <a href={fallback} target="_blank" rel="noreferrer" className="text-[13px] text-[#FF8A4C] underline">Watch on Google Drive</a>}
+        </div>
+      )}
+      <div className={`absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/35 to-transparent px-3 pb-2.5 pt-8 transition-opacity duration-300 ${bar || paused ? "opacity-100" : "pointer-events-none opacity-0"}`}>
+        <input
+          type="range" min="0" max="1000" step="1" value={dur ? Math.round((t / dur) * 1000) : 0} onChange={seek} onInput={seek}
+          aria-label="Seek" className="cf-range block w-full" style={{ "--p": `${dur ? (t / dur) * 100 : 0}%` }}
+        />
+        <div className="mt-1 flex items-center gap-1 text-white">
+          <button onClick={(e) => { e.stopPropagation(); toggle(); }} aria-label={paused ? "Play" : "Pause"} className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-white/15">
+            {paused ? <Play size={18} fill="currentColor" /> : <Pause size={18} fill="currentColor" />}
+          </button>
+          <span className="text-[12px] tabular-nums text-white/85">{fmtTime(t)} / {fmtTime(dur)}</span>
+          <span className="flex-1" />
+          <button onClick={toggleMute} aria-label={muted ? "Unmute" : "Mute"} className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-white/15">
+            {muted ? <VolumeX size={18} /> : <Volume2 size={18} />}
+          </button>
+          <button onClick={full} aria-label="Full screen" className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-white/15"><Maximize size={17} /></button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function VideoFrame({ url, ratio = "16:9", poster, slot }) {
   const embed = toEmbed(url);
   const aspect = ratio === "9:16" ? "aspect-[9/16] max-h-[80vh] mx-auto" : "aspect-video";
@@ -465,7 +553,7 @@ function VideoFrame({ url, ratio = "16:9", poster, slot }) {
         <iframe src={embed.src} title="Video" className="h-full w-full" allow="autoplay; fullscreen; picture-in-picture" allowFullScreen />
       )}
       {embed?.type === "video" && (
-        <video src={embed.src} poster={poster || undefined} className="h-full w-full object-contain" controls autoPlay playsInline />
+        <SitePlayer src={embed.src} poster={poster} fallback={embed.fallback} />
       )}
     </div>
   );
@@ -1150,11 +1238,7 @@ function CollectionPlayer({ item }) {
             </button>
           ) : cur ? (
             <div className={`relative mx-auto overflow-hidden rounded-2xl bg-black ${vertical ? "aspect-[9/16] h-[58vh] max-w-full sm:h-[62vh]" : "aspect-video w-full"}`}>
-              <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center">
-                <span className="h-6 w-6 animate-spin rounded-full border-2 border-white/20 border-t-[#FF5500]" />
-                <a href={`https://drive.google.com/file/d/${cur.id}/view`} target="_blank" rel="noreferrer" className="text-[12.5px] text-white/50 underline">Not loading? Watch on Google Drive</a>
-              </div>
-              <iframe key={cur.id} src={drivePreview(cur.id)} title={cur.title} className="relative h-full w-full" allow="autoplay; fullscreen" allowFullScreen style={{ background: "transparent" }} />
+              <SitePlayer key={cur.id} src={localVideo(cur.id)} poster={cur.cover} title={cur.title} fallback={`https://drive.google.com/file/d/${cur.id}/view`} />
             </div>
           ) : (
             <VideoFrame url="" ratio={item.ratio} slot={item.folder || "[VIDEO_URL_PLACEHOLDER]"} />
@@ -1190,17 +1274,7 @@ function InlinePlayer({ url, poster, slot, ratio = "16:9" }) {
     const embed = toEmbed(url);
     return (
       <div className="relative aspect-[9/16] w-full overflow-hidden rounded-2xl bg-[#0F0F10]">
-        {embed?.type === "iframe" ? (
-          <>
-            <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center">
-              <span className="h-6 w-6 animate-spin rounded-full border-2 border-white/20 border-t-[#FF5500]" />
-              <a href={url} target="_blank" rel="noreferrer" className="text-[12.5px] text-white/60 underline">Not loading? Watch on Google Drive</a>
-            </div>
-            <iframe src={embed.src} title="Doctor testimonial" className="relative h-full w-full" allow="autoplay; fullscreen" allowFullScreen style={{ background: "transparent" }} />
-          </>
-        ) : (
-          <video src={url} poster={poster || undefined} className="h-full w-full object-cover" controls autoPlay playsInline />
-        )}
+        <SitePlayer src={embed?.src || url} poster={poster} title="Doctor testimonial" fallback={embed?.fallback} />
       </div>
     );
   }
@@ -1679,6 +1753,11 @@ const GlobalStyles = () => (
 
 
     .cf-fade { animation: cf-fade .25s ease both; }
+    .cf-range { -webkit-appearance: none; appearance: none; height: 18px; background: transparent; cursor: pointer; }
+    .cf-range::-webkit-slider-runnable-track { height: 3px; border-radius: 9px; background: linear-gradient(to right, #FF5500 var(--p), rgba(255,255,255,.35) var(--p)); }
+    .cf-range::-moz-range-track { height: 3px; border-radius: 9px; background: linear-gradient(to right, #FF5500 var(--p), rgba(255,255,255,.35) var(--p)); }
+    .cf-range::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; margin-top: -4.5px; border-radius: 50%; background: #fff; border: 0; }
+    .cf-range::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 0; }
     @keyframes cf-fade { from { opacity:0; } }
     .cf-pop { animation: cf-pop .35s cubic-bezier(.2,.9,.3,1.2) both; }
     @keyframes cf-pop { from { opacity:0; transform: scale(.96) translateY(8px); } }
