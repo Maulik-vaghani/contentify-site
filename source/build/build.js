@@ -37,22 +37,28 @@ const page = (rootHtml) => `${head}<body><div id="root">${rootHtml}</div><script
 
 // Static SEO files
 fs.writeFileSync(O("robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}sitemap.xml\n`);
-/* Sitemap with a <video:video> entry per hosted video, so Google can list them in video results */
+/* Watch pages: one page per hosted video at /work/<slug>/, plus a /work/ hub */
+const { buildVideoPages } = require("./video-pages");
 const xmlEsc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const jsxSrc = fs.readFileSync(path.join(ROOT, "Contentify.jsx"), "utf8");
-const vidTitles = {};
-for (const m of jsxSrc.matchAll(/title:\s*"([^"]+)",\s*id:\s*"([\w-]{20,})"/g)) vidTitles[m[2]] ||= m[1];
-const vidDir = path.join(ROOT, "videos");
-const vidFiles = fs.existsSync(vidDir) ? fs.readdirSync(vidDir).filter((f) => /^[\w-]{20,}\.mp4$/.test(f)).sort() : [];
-const vidXml = vidFiles.map((f) => {
-  const id = f.replace(/\.mp4$/, "");
-  const title = id === "1nDTY7XFqDStjC9x2hCwKF77BT70EVeKC" ? "Doctor testimonial: 550 to 55K followers in 3 months" : (vidTitles[id] || "Contentify video");
-  const thumb = fs.existsSync(path.join(ROOT, "covers", `${id}.jpg`)) ? `${SITE}covers/${id}.jpg` : `${SITE}og-image.jpg`;
-  let dur = "";
-  try { dur = Math.round(parseFloat(execSync(`ffprobe -v error -show_entries format=duration -of csv=p=0 "${path.join(vidDir, f)}"`).toString())); } catch (e) {}
-  return `    <video:video>\n      <video:thumbnail_loc>${thumb}</video:thumbnail_loc>\n      <video:title>${xmlEsc(title)} | Contentify</video:title>\n      <video:description>${xmlEsc(`${title}. Video made by Contentify, a content studio in Surat for doctors, clinics and brands.`)}</video:description>\n      <video:content_loc>${SITE}videos/${f}</video:content_loc>\n${dur ? `      <video:duration>${dur}</video:duration>\n` : ""}      <video:family_friendly>yes</video:family_friendly>\n    </video:video>`;
-}).join("\n");
-fs.writeFileSync(O("sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n  <url>\n    <loc>${SITE}</loc>\n    <lastmod>${today}</lastmod>\n    <image:image><image:loc>${SITE}og-image.jpg</image:loc></image:image>\n${vidXml}\n  </url>\n</urlset>\n`);
+const sdStart = jsxSrc.indexOf("const SITE_DATA = {");
+const sdText = jsxSrc.slice(sdStart + "const SITE_DATA = ".length, jsxSrc.indexOf("\n};", sdStart) + 2);
+const siteData = new Function(`return (${sdText});`)();
+const { pages: watchPages, hubUrl } = buildVideoPages({ ROOT, SITE, siteData });
+for (const c of siteData.portfolio) for (const v of c.videos || []) {
+  const w = watchPages.find((p) => p.id === v.id);
+  if (!w || v.slug !== w.slug) throw new Error(`slug for ${v.id} in Contentify.jsx (${v.slug}) does not match video-pages.js (${w && w.slug})`);
+}
+console.log(`watch pages: ${watchPages.length} + /work/`);
+
+/* Sitemap: home, the /work/ hub, and each watch page with its <video:video> entry */
+const vidXml = (v) => `    <video:video>\n      <video:thumbnail_loc>${v.thumb}</video:thumbnail_loc>\n      <video:title>${xmlEsc(v.h1)}</video:title>\n      <video:description>${xmlEsc(v.about)}</video:description>\n      <video:content_loc>${v.file}</video:content_loc>\n      <video:duration>${Math.round(v.duration)}</video:duration>\n      <video:publication_date>2026-12-29T10:00:00+05:30</video:publication_date>\n      <video:family_friendly>yes</video:family_friendly>\n    </video:video>`;
+const urlXml = (loc, inner = "") => `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${today}</lastmod>\n${inner}  </url>\n`;
+fs.writeFileSync(O("sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n`
+  + urlXml(SITE, `    <image:image><image:loc>${SITE}og-image.jpg</image:loc></image:image>\n`)
+  + urlXml(hubUrl)
+  + watchPages.map((v) => urlXml(v.url, vidXml(v) + "\n")).join("")
+  + `</urlset>\n`);
 fs.writeFileSync(O("site.webmanifest"), JSON.stringify({ name: "Contentify", short_name: "Contentify", start_url: "/", display: "browser", background_color: "#ffffff", theme_color: "#FF5500", icons: [{ src: "/icon-192.png", sizes: "192x192", type: "image/png" }, { src: "/icon-512.png", sizes: "512x512", type: "image/png" }] }, null, 2));
 fs.writeFileSync(O("404.html"), `<!DOCTYPE html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found | Contentify</title><meta name="robots" content="noindex"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:system-ui,sans-serif;background:#fff;color:#0F0F10;text-align:center}a{display:inline-block;margin-top:20px;background:#FF5500;color:#fff;padding:14px 26px;border-radius:999px;text-decoration:none;font-weight:600}p{color:#52525B}</style></head><body><div><h1>This page doesn't exist.</h1><p>The link may be old or mistyped.</p><a href="/">Go to Contentify</a></div></body></html>`);
 

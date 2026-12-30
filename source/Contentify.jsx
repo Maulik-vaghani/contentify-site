@@ -130,14 +130,14 @@ const SITE_DATA = {
       hook: "4K cinematic films for a US jewelry brand: holiday campaigns, Black Friday and collection launches.",
       folder: "", // client's shared drive also holds drafts, so no folder button
       videos: [
-        { title: "Holiday Film (4K)", id: "1ITPSY6BfCcO1d4sA3XaVP6irDT5nwWz3", cover: "covers/1ITPSY6BfCcO1d4sA3XaVP6irDT5nwWz3.jpg" },
-        { title: "Cinematic 30s (4K)", id: "1MGgQD0rLm5ke7Qh-V1yHBhGco2g-Xn1e", cover: "covers/1MGgQD0rLm5ke7Qh-V1yHBhGco2g-Xn1e.jpg" },
-        { title: "Santa Delivers Meaning (4K)", id: "1W3LcGUgPb7hArwhFxS2hyCfaQKom1pum", cover: "covers/1W3LcGUgPb7hArwhFxS2hyCfaQKom1pum.jpg" },
-        { title: "Omamori — Black Friday (4K)", id: "14n09eq1zJA-0X8PnBK1paDd157yKUWly", cover: "covers/14n09eq1zJA-0X8PnBK1paDd157yKUWly.jpg" },
-        { title: "Omamori", id: "14cRJYoVnLmVlHqMGKB7euteTY7ORykLM", cover: "covers/14cRJYoVnLmVlHqMGKB7euteTY7ORykLM.jpg" },
-        { title: "Jade Tree", id: "1yFG7vWSlwRLkjGM3b8tmTtJ9T0gsg3PR", cover: "covers/1yFG7vWSlwRLkjGM3b8tmTtJ9T0gsg3PR.jpg" },
-        { title: "Kalli Collection", id: "1NXxcIONX5EBTAUKuq-4BV2jJnuv7kXIL", cover: "covers/1NXxcIONX5EBTAUKuq-4BV2jJnuv7kXIL.jpg" },
-        { title: "Hanukkah", id: "1A7sPUlunkk8CG08qM1yenJO6OgKZlnZR", cover: "covers/1A7sPUlunkk8CG08qM1yenJO6OgKZlnZR.jpg" },
+        { title: "Holiday Film (4K)", id: "1ITPSY6BfCcO1d4sA3XaVP6irDT5nwWz3", cover: "covers/1ITPSY6BfCcO1d4sA3XaVP6irDT5nwWz3.jpg", slug: "karma-and-luck-holiday-film" },
+        { title: "Cinematic 30s (4K)", id: "1MGgQD0rLm5ke7Qh-V1yHBhGco2g-Xn1e", cover: "covers/1MGgQD0rLm5ke7Qh-V1yHBhGco2g-Xn1e.jpg", slug: "karma-and-luck-cinematic-30s" },
+        { title: "Santa Delivers Meaning (4K)", id: "1W3LcGUgPb7hArwhFxS2hyCfaQKom1pum", cover: "covers/1W3LcGUgPb7hArwhFxS2hyCfaQKom1pum.jpg", slug: "karma-and-luck-santa-delivers-meaning" },
+        { title: "Omamori — Black Friday (4K)", id: "14n09eq1zJA-0X8PnBK1paDd157yKUWly", cover: "covers/14n09eq1zJA-0X8PnBK1paDd157yKUWly.jpg", slug: "karma-and-luck-omamori-black-friday" },
+        { title: "Omamori", id: "14cRJYoVnLmVlHqMGKB7euteTY7ORykLM", cover: "covers/14cRJYoVnLmVlHqMGKB7euteTY7ORykLM.jpg", slug: "karma-and-luck-omamori" },
+        { title: "Jade Tree", id: "1yFG7vWSlwRLkjGM3b8tmTtJ9T0gsg3PR", cover: "covers/1yFG7vWSlwRLkjGM3b8tmTtJ9T0gsg3PR.jpg", slug: "karma-and-luck-jade-tree" },
+        { title: "Kalli Collection", id: "1NXxcIONX5EBTAUKuq-4BV2jJnuv7kXIL", cover: "covers/1NXxcIONX5EBTAUKuq-4BV2jJnuv7kXIL.jpg", slug: "karma-and-luck-kalli-collection" },
+        { title: "Hanukkah", id: "1A7sPUlunkk8CG08qM1yenJO6OgKZlnZR", cover: "covers/1A7sPUlunkk8CG08qM1yenJO6OgKZlnZR.jpg", slug: "karma-and-luck-hanukkah" },
       ],
     },
     {
@@ -148,7 +148,7 @@ const SITE_DATA = {
       ratio: "9:16",
       hook: "Macro sparkle, slow light sweeps and luxury pacing that make every piece feel precious.",
       folder: "https://drive.google.com/drive/folders/1ujPDzefGYXd5Loq3d_LLxJR8sHDbiBPZ?usp=sharing",
-      videos: [{ title: "Karma & Luck jewelry ad", id: "176Q-Dvs_jq2sSl0HPbgkptClAuU2FFFr", cover: "covers/176Q-Dvs_jq2sSl0HPbgkptClAuU2FFFr.jpg" }],
+      videos: [{ title: "Karma & Luck jewelry ad", id: "176Q-Dvs_jq2sSl0HPbgkptClAuU2FFFr", cover: "covers/176Q-Dvs_jq2sSl0HPbgkptClAuU2FFFr.jpg", slug: "karma-and-luck-cinematic-jewelry-ad" }],
     },
     {
       title: "\u201cHair Passes, Hair Stays\u201d",
@@ -157,7 +157,7 @@ const SITE_DATA = {
       ratio: "16:9",
       hook: "A cinematic AI film for a coconut hair oil, built around one memorable line.",
       folder: "https://drive.google.com/drive/folders/1pdS-xPbKocGWxdNLF9qWSXZBEtmwtyen?usp=sharing",
-      videos: [{ title: "Hair passes, hair stays", id: "16d3_ZOZWHyI3iEU_wWU8ou-wMxOH1qoS", cover: "covers/16d3_ZOZWHyI3iEU_wWU8ou-wMxOH1qoS.jpg" }],
+      videos: [{ title: "Hair passes, hair stays", id: "16d3_ZOZWHyI3iEU_wWU8ou-wMxOH1qoS", cover: "covers/16d3_ZOZWHyI3iEU_wWU8ou-wMxOH1qoS.jpg", slug: "hair-passes-hair-stays-cinematic-ai-ad" }],
     },
     {
       title: "COCONEAT Motion Reels",
@@ -167,13 +167,13 @@ const SITE_DATA = {
       hook: "A series of motion reels with kinetic type and snappy product motion that land before the scroll.",
       folder: "https://drive.google.com/drive/folders/1KVVvl1BkVJObuqx1edFqi7hI1cr3n5pO?usp=sharing",
       videos: [
-        { title: "Reel 7", id: "17NPsG53i69phZtbx7VUUXiXDQkQuIDXz", cover: "covers/17NPsG53i69phZtbx7VUUXiXDQkQuIDXz.jpg" },
-        { title: "COCONEAT reel", id: "1R8rOSwroo7SBti3KLG_YKkjbL9octQAN", cover: "covers/1R8rOSwroo7SBti3KLG_YKkjbL9octQAN.jpg" },
-        { title: "Reel 1", id: "1Mnd-rOzfA2nPvPoFyO9Iyprm0mfnR_dc", cover: "covers/1Mnd-rOzfA2nPvPoFyO9Iyprm0mfnR_dc.jpg" },
-        { title: "Reel 2", id: "1c-tD0IMtEoQ-0gzj8vl25_HrHZhTrsMX", cover: "covers/1c-tD0IMtEoQ-0gzj8vl25_HrHZhTrsMX.jpg" },
-        { title: "Reel 3", id: "1J5NmbRtQLXZ_6sKf0O7samLwAJk2x2Ne", cover: "covers/1J5NmbRtQLXZ_6sKf0O7samLwAJk2x2Ne.jpg" },
-        { title: "Reel 4", id: "1DWM0q5ufvzMIhmFhv42sx_e79gYqqveE", cover: "covers/1DWM0q5ufvzMIhmFhv42sx_e79gYqqveE.jpg" },
-        { title: "Reel 5", id: "1oGs2dGj1goLy307j9jqpzTN0X7t2A8tL", cover: "covers/1oGs2dGj1goLy307j9jqpzTN0X7t2A8tL.jpg" },
+        { title: "Reel 7", id: "17NPsG53i69phZtbx7VUUXiXDQkQuIDXz", cover: "covers/17NPsG53i69phZtbx7VUUXiXDQkQuIDXz.jpg", slug: "coconeat-motion-reel-7" },
+        { title: "COCONEAT reel", id: "1R8rOSwroo7SBti3KLG_YKkjbL9octQAN", cover: "covers/1R8rOSwroo7SBti3KLG_YKkjbL9octQAN.jpg", slug: "coconeat-drop-of-nature-motion-reel" },
+        { title: "Reel 1", id: "1Mnd-rOzfA2nPvPoFyO9Iyprm0mfnR_dc", cover: "covers/1Mnd-rOzfA2nPvPoFyO9Iyprm0mfnR_dc.jpg", slug: "coconeat-motion-reel-1" },
+        { title: "Reel 2", id: "1c-tD0IMtEoQ-0gzj8vl25_HrHZhTrsMX", cover: "covers/1c-tD0IMtEoQ-0gzj8vl25_HrHZhTrsMX.jpg", slug: "coconeat-motion-reel-2" },
+        { title: "Reel 3", id: "1J5NmbRtQLXZ_6sKf0O7samLwAJk2x2Ne", cover: "covers/1J5NmbRtQLXZ_6sKf0O7samLwAJk2x2Ne.jpg", slug: "coconeat-motion-reel-3" },
+        { title: "Reel 4", id: "1DWM0q5ufvzMIhmFhv42sx_e79gYqqveE", cover: "covers/1DWM0q5ufvzMIhmFhv42sx_e79gYqqveE.jpg", slug: "coconeat-motion-reel-4" },
+        { title: "Reel 5", id: "1oGs2dGj1goLy307j9jqpzTN0X7t2A8tL", cover: "covers/1oGs2dGj1goLy307j9jqpzTN0X7t2A8tL.jpg", slug: "coconeat-motion-reel-5" },
       ],
     },
     {
@@ -184,13 +184,13 @@ const SITE_DATA = {
       hook: "Creator-style Hindi ads (comb tests, price comparisons, family verdicts) with real UGC feel at AI speed.",
       folder: "https://drive.google.com/drive/folders/1l33JMq0VJR_fDAOwPTNoiYA162Axzm-D?usp=sharing",
       videos: [
-        { title: "₹220 vs ₹700", id: "15QIjCBPdBjTuj4pNrit4CHIrs9Z58rVr", cover: "covers/15QIjCBPdBjTuj4pNrit4CHIrs9Z58rVr.jpg" },
-        { title: "जम गया मतलब असली", id: "15A3vt6KcwbCXZqw21QscMSBsLPJbCcrQ", cover: "covers/15A3vt6KcwbCXZqw21QscMSBsLPJbCcrQ.jpg" },
-        { title: "कंघी टेस्ट", id: "191NmxKnu7M_f207FZ3luXIQDGKl9dufu", cover: "covers/191NmxKnu7M_f207FZ3luXIQDGKl9dufu.jpg" },
-        { title: "हॉस्टल के बाल", id: "1IM3wL40b_95ItfLeKW4xGvy31ivYvLgu", cover: "covers/1IM3wL40b_95ItfLeKW4xGvy31ivYvLgu.jpg" },
-        { title: "मम्मी का वर्डिक्ट", id: "1hoHj-dpAdj0t0dSrpmuM47CN1OZ4NYdB", cover: "covers/1hoHj-dpAdj0t0dSrpmuM47CN1OZ4NYdB.jpg" },
-        { title: "भाई लोग, ये सुनो", id: "1McRHHbcrWs_Uuw48OXUFyf7tGeZNsEAm", cover: "covers/1McRHHbcrWs_Uuw48OXUFyf7tGeZNsEAm.jpg" },
-        { title: "बेबी की मालिश", id: "142aTMhL-wB8AoK3ilkz_imQqRycfB7zw", cover: "covers/142aTMhL-wB8AoK3ilkz_imQqRycfB7zw.jpg" },
+        { title: "₹220 vs ₹700", id: "15QIjCBPdBjTuj4pNrit4CHIrs9Z58rVr", cover: "covers/15QIjCBPdBjTuj4pNrit4CHIrs9Z58rVr.jpg", slug: "coconeat-hindi-ugc-220-vs-700" },
+        { title: "जम गया मतलब असली", id: "15A3vt6KcwbCXZqw21QscMSBsLPJbCcrQ", cover: "covers/15A3vt6KcwbCXZqw21QscMSBsLPJbCcrQ.jpg", slug: "coconeat-hindi-ugc-jam-gaya-matlab-asli" },
+        { title: "कंघी टेस्ट", id: "191NmxKnu7M_f207FZ3luXIQDGKl9dufu", cover: "covers/191NmxKnu7M_f207FZ3luXIQDGKl9dufu.jpg", slug: "coconeat-hindi-ugc-comb-test" },
+        { title: "हॉस्टल के बाल", id: "1IM3wL40b_95ItfLeKW4xGvy31ivYvLgu", cover: "covers/1IM3wL40b_95ItfLeKW4xGvy31ivYvLgu.jpg", slug: "coconeat-hindi-ugc-hostel-ke-baal" },
+        { title: "मम्मी का वर्डिक्ट", id: "1hoHj-dpAdj0t0dSrpmuM47CN1OZ4NYdB", cover: "covers/1hoHj-dpAdj0t0dSrpmuM47CN1OZ4NYdB.jpg", slug: "coconeat-hindi-ugc-mummy-ka-verdict" },
+        { title: "भाई लोग, ये सुनो", id: "1McRHHbcrWs_Uuw48OXUFyf7tGeZNsEAm", cover: "covers/1McRHHbcrWs_Uuw48OXUFyf7tGeZNsEAm.jpg", slug: "coconeat-hindi-ugc-bhai-log-ye-suno" },
+        { title: "बेबी की मालिश", id: "142aTMhL-wB8AoK3ilkz_imQqRycfB7zw", cover: "covers/142aTMhL-wB8AoK3ilkz_imQqRycfB7zw.jpg", slug: "coconeat-hindi-ugc-baby-ki-malish" },
       ],
     },
     {
@@ -210,12 +210,12 @@ const SITE_DATA = {
       hook: "Real patient stories, edited for trust and clarity, not hype.",
       folder: "https://drive.google.com/drive/folders/1BMUHfdwnID9Y8OYHNf5wWmn3mZW0iU7Y",
       videos: [
-        { title: "Hair fall · Dr. Kaushik Savaliya", id: "1m-g4WAqTCcyMKKn6Gj7akM_Nx2ENpVoT", cover: "covers/1m-g4WAqTCcyMKKn6Gj7akM_Nx2ENpVoT.jpg" },
-        { title: "Patient story · Dr. Vishal Pandya", id: "1ORNfeKcmYoOgCeUBnR-JepoSB3J7PlKu", cover: "covers/1ORNfeKcmYoOgCeUBnR-JepoSB3J7PlKu.jpg" },
-        { title: "SATVA Homeopathic patients", id: "1FJVkGclOqVQjZ19Plsgh_oBz17YWPyqF", cover: "covers/1FJVkGclOqVQjZ19Plsgh_oBz17YWPyqF.jpg" },
-        { title: "6 months of ringworm (ધાધર)", id: "1KudJrLLbh3zMVTvkTqNwq5918g1YkdS9", cover: "covers/1KudJrLLbh3zMVTvkTqNwq5918g1YkdS9.jpg" },
-        { title: "KAPIRA hair tincture", id: "13XvZjSxah_0tppGPoK-ZucL0GVrnXniB", cover: "covers/13XvZjSxah_0tppGPoK-ZucL0GVrnXniB.jpg" },
-        { title: "Pregnancy, X & Y explained", id: "1N9Ts-U5SUu7peYWfSJIQ_wp2rrd_LO0d", cover: "covers/1N9Ts-U5SUu7peYWfSJIQ_wp2rrd_LO0d.jpg" },
+        { title: "Hair fall · Dr. Kaushik Savaliya", id: "1m-g4WAqTCcyMKKn6Gj7akM_Nx2ENpVoT", cover: "covers/1m-g4WAqTCcyMKKn6Gj7akM_Nx2ENpVoT.jpg", slug: "hair-fall-patient-testimonial-dr-kaushik-savaliya" },
+        { title: "Patient story · Dr. Vishal Pandya", id: "1ORNfeKcmYoOgCeUBnR-JepoSB3J7PlKu", cover: "covers/1ORNfeKcmYoOgCeUBnR-JepoSB3J7PlKu.jpg", slug: "patient-story-dr-vishal-pandya" },
+        { title: "SATVA Homeopathic patients", id: "1FJVkGclOqVQjZ19Plsgh_oBz17YWPyqF", cover: "covers/1FJVkGclOqVQjZ19Plsgh_oBz17YWPyqF.jpg", slug: "satva-homeopathic-patient-testimonials" },
+        { title: "6 months of ringworm (ધાધર)", id: "1KudJrLLbh3zMVTvkTqNwq5918g1YkdS9", cover: "covers/1KudJrLLbh3zMVTvkTqNwq5918g1YkdS9.jpg", slug: "ringworm-patient-testimonial" },
+        { title: "KAPIRA hair tincture", id: "13XvZjSxah_0tppGPoK-ZucL0GVrnXniB", cover: "covers/13XvZjSxah_0tppGPoK-ZucL0GVrnXniB.jpg", slug: "kapira-hair-tincture-patient-testimonial" },
+        { title: "Pregnancy, X & Y explained", id: "1N9Ts-U5SUu7peYWfSJIQ_wp2rrd_LO0d", cover: "covers/1N9Ts-U5SUu7peYWfSJIQ_wp2rrd_LO0d.jpg", slug: "pregnancy-x-and-y-explained" },
       ],
     },
   ],
@@ -260,6 +260,7 @@ const SITE_DATA = {
       title: "Homeopaths · Surat & Rajkot",
       video: "https://drive.google.com/file/d/1nDTY7XFqDStjC9x2hCwKF77BT70EVeKC/view?usp=sharing", // plays from Google Drive
       poster: "covers/doctor-testimonial.jpg",
+      page: "doctor-testimonial-550-to-55k-followers", // its watch page at /work/<page>/
       ratio: "9:16",
       language: "Gujarati, with on-screen captions",
       headline: "From 550 to 55K followers in 3 months.",
@@ -1203,6 +1204,11 @@ function Portfolio({ onPlay }) {
             );
           })}
         </div>
+        <div className="mt-10 flex justify-center">
+          <a href="/work/" className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-[#EAEAEA] bg-white px-6 text-[14.5px] font-semibold text-[#0F0F10] transition-colors hover:border-[#FF5500] hover:text-[#FF5500]">
+            Browse every video, one page each <ArrowRight size={16} />
+          </a>
+        </div>
       </div>
     </section>
   );
@@ -1230,6 +1236,12 @@ function CollectionPlayer({ item }) {
           </a>
         )}
       </div>
+      {cur?.slug && (
+        <a href={`/work/${cur.slug}/`} className="flex min-h-[44px] items-center justify-between gap-3 border-b border-[#EAEAEA] bg-[#FAFAFA] px-4 text-[13px] font-semibold text-[#52525B] hover:text-[#FF5500] sm:px-5">
+          <span className="truncate">Now: {cur.title}</span>
+          <span className="inline-flex shrink-0 items-center gap-1">Open video page <ArrowUpRight size={14} /></span>
+        </a>
+      )}
       <div className={`grid gap-0 ${vids.length > 1 ? (vertical ? "md:grid-cols-[minmax(0,1fr)_260px]" : "md:grid-cols-[minmax(0,1fr)_240px]") : ""}`}>
         <div className="bg-[#0F0F10] p-3 sm:p-4">
           {cur && !playing ? (
@@ -1308,6 +1320,11 @@ function Testimonials() {
               <figure className="cf-card mx-auto grid max-w-5xl items-center gap-6 rounded-[32px] border border-[#EAEAEA] bg-white p-3 md:grid-cols-[minmax(0,340px)_minmax(0,1fr)] md:gap-10 md:p-4">
                 <div className="mx-auto w-full max-w-[340px]">
                   <InlinePlayer url={t.video} poster={t.poster} ratio="9:16" slot={`[DOCTOR_TESTIMONIAL_VIDEO_${i + 1}]`} />
+                  {t.page && (
+                    <a href={`/work/${t.page}/`} className="mt-1 flex min-h-[44px] items-center justify-center gap-1 text-[13px] font-semibold text-[#52525B] hover:text-[#FF5500]">
+                      Open video page <ArrowUpRight size={14} />
+                    </a>
+                  )}
                 </div>
                 <div className="px-3 pb-5 md:px-0 md:pb-0 md:pr-6">
                   <Quote size={36} className="text-[#FF5500]" fill="#FF5500" />
@@ -1690,6 +1707,7 @@ function Footer() {
               {[...NAV, { id: "contact", label: "Start a Project" }].map((n) => (
                 <li key={n.id}><a href={`#${n.id}`} onClick={(e) => { e.preventDefault(); scrollToId(n.id); }} className="inline-flex min-h-[44px] items-center text-[14.5px] text-[#52525B] hover:text-[#FF5500]">{n.label}</a></li>
               ))}
+              <li><a href="/work/" className="inline-flex min-h-[44px] items-center text-[14.5px] text-[#52525B] hover:text-[#FF5500]">All videos</a></li>
             </ul>
           </div>
           <div>
